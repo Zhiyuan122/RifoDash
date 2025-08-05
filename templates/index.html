@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RifoDash - KPI Dashboard & Media Management</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    
+    <style>
+        .dashboard-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: #007bff;
+            background-color: #e3f2fd;
+        }
+        
+        .media-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+        
+        .media-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .chart-container {
+            height: 400px;
+            margin-bottom: 30px;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-chart-line me-2"></i>
+                RifoDash
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text">
+                    <i class="fas fa-clock me-1"></i>
+                    <span id="current-time"></span>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="display-4 text-center mb-3">RifoDash Dashboard</h1>
+                <p class="text-center text-muted">KPI Tracking & Media Management Platform</p>
+            </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <h3 id="dau-value">-</h3>
+                    <p class="mb-0">Daily Active Users</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <h3 id="video-views-value">-</h3>
+                    <p class="mb-0">Video Views</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <h3 id="sales-value">-</h3>
+                    <p class="mb-0">Sales ($)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="dashboard-card">
+                    <h2 class="mb-4">KPI Analytics</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <div id="dau-chart"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <div id="video-views-chart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Media Management Section -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="metric-card">
+                    <h3 class="mb-4">Upload Media</h3>
+                    <form id="upload-form">
+                        <div class="mb-3">
+                            <label for="media-title" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="media-title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="media-category" class="form-label">Category</label>
+                            <select class="form-select" id="media-category">
+                                <option value="training">Training</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="sales">Sales</option>
+                                <option value="general">General</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="media-file" class="form-label">Video File</label>
+                            <div class="upload-area" id="upload-area">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-muted"></i>
+                                <p class="mb-2">Drag and drop your video file here</p>
+                                <p class="text-muted small">or</p>
+                                <input type="file" class="form-control" id="media-file" accept="video/*" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-upload me-2"></i>Upload Media
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="metric-card">
+                    <h3 class="mb-4">Media Library</h3>
+                    <div id="media-list">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-spinner fa-spin fa-2x"></i>
+                            <p class="mt-2">Loading media files...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <script>
+        // Global variables
+        let kpiData = {};
+        let mediaList = [];
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentTime();
+            loadKPIData();
+            loadMediaList();
+            
+            // Update time every second
+            setInterval(updateCurrentTime, 1000);
+            
+            // Setup file upload
+            setupFileUpload();
+        });
+
+        function updateCurrentTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleTimeString();
+        }
+
+        async function loadKPIData() {
+            try {
+                const response = await fetch('/api/kpi-metrics');
+                const data = await response.json();
+                
+                // Process KPI data
+                kpiData = data.reduce((acc, item) => {
+                    if (!acc[item.category]) {
+                        acc[item.category] = [];
+                    }
+                    acc[item.category].push({
+                        date: item.date,
+                        value: item.value
+                    });
+                    return acc;
+                }, {});
+
+                // Update summary cards
+                updateSummaryCards();
+                
+                // Load charts
+                loadCharts();
+                
+            } catch (error) {
+                console.error('Error loading KPI data:', error);
+            }
+        }
+
+        function updateSummaryCards() {
+            // Get latest values for each metric
+            const categories = ['daily_active_users', 'video_views', 'sales_metrics'];
+            
+            categories.forEach(category => {
+                if (kpiData[category] && kpiData[category].length > 0) {
+                    const latest = kpiData[category][kpiData[category].length - 1];
+                    const elementId = category.replace('_', '-') + '-value';
+                    const element = document.getElementById(elementId);
+                    
+                    if (element) {
+                        if (category === 'sales_metrics') {
+                            element.textContent = '$' + latest.value.toLocaleString();
+                        } else {
+                            element.textContent = latest.value.toLocaleString();
+                        }
+                    }
+                }
+            });
+        }
+
+        async function loadCharts() {
+            try {
+                const response = await fetch('/api/kpi-charts');
+                const charts = await response.json();
+                
+                // Render charts
+                if (charts.daily_active_users) {
+                    const chartData = JSON.parse(charts.daily_active_users);
+                    Plotly.newPlot('dau-chart', chartData.data, chartData.layout);
+                }
+                
+                if (charts.video_views) {
+                    const chartData = JSON.parse(charts.video_views);
+                    Plotly.newPlot('video-views-chart', chartData.data, chartData.layout);
+                }
+                
+            } catch (error) {
+                console.error('Error loading charts:', error);
+            }
+        }
+
+        async function loadMediaList() {
+            try {
+                const response = await fetch('/api/media-list');
+                mediaList = await response.json();
+                renderMediaList();
+            } catch (error) {
+                console.error('Error loading media list:', error);
+                document.getElementById('media-list').innerHTML = 
+                    '<div class="text-center text-danger"><p>Error loading media files</p></div>';
+            }
+        }
+
+        function renderMediaList() {
+            const container = document.getElementById('media-list');
+            
+            if (mediaList.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted"><p>No media files uploaded yet</p></div>';
+                return;
+            }
+            
+            const mediaHTML = mediaList.map(media => `
+                <div class="media-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">${media.title}</h6>
+                            <p class="text-muted small mb-1">${media.filename}</p>
+                            <span class="badge bg-secondary">${media.category}</span>
+                        </div>
+                        <div class="text-end">
+                            <small class="text-muted">${formatFileSize(media.file_size)}</small><br>
+                            <small class="text-muted">${formatDate(media.upload_date)}</small>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = mediaHTML;
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString();
+        }
+
+        function setupFileUpload() {
+            const uploadForm = document.getElementById('upload-form');
+            const uploadArea = document.getElementById('upload-area');
+            const fileInput = document.getElementById('media-file');
+
+            // Handle form submission
+            uploadForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData();
+                const file = fileInput.files[0];
+                const title = document.getElementById('media-title').value;
+                const category = document.getElementById('media-category').value;
+                
+                if (!file) {
+                    alert('Please select a file');
+                    return;
+                }
+                
+                formData.append('file', file);
+                formData.append('title', title);
+                formData.append('category', category);
+                
+                try {
+                    const response = await fetch('/api/upload-media', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        alert('File uploaded successfully!');
+                        uploadForm.reset();
+                        loadMediaList(); // Refresh media list
+                    } else {
+                        alert('Error uploading file: ' + result.error);
+                    }
+                } catch (error) {
+                    console.error('Error uploading file:', error);
+                    alert('Error uploading file');
+                }
+            });
+
+            // Drag and drop functionality
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#007bff';
+                uploadArea.style.backgroundColor = '#e3f2fd';
+            });
+
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#dee2e6';
+                uploadArea.style.backgroundColor = '#f8f9fa';
+            });
+
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#dee2e6';
+                uploadArea.style.backgroundColor = '#f8f9fa';
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    fileInput.files = files;
+                }
+            });
+        }
+    </script>
+</body>
+</html> 
