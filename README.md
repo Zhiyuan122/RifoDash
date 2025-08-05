@@ -2,7 +2,7 @@
 
 A full-stack web application for tracking KPIs and managing media content, built with Flask, SQLite, and modern web technologies.
 
-## 🚀 Features
+## Features
 
 - **KPI Dashboard**: Real-time tracking of key performance indicators
 - **Interactive Charts**: Beautiful visualizations using Plotly.js
@@ -12,13 +12,13 @@ A full-stack web application for tracking KPIs and managing media content, built
 - **File Upload**: Drag-and-drop video upload functionality
 - **Data Analytics**: Pandas-powered data processing and reporting
 
-## 📊 KPI Metrics Tracked
+## KPI Metrics Tracked
 
 - **Daily Active Users**: User engagement tracking
 - **Video Views**: Content consumption analytics
 - **Sales Metrics**: Revenue and performance indicators
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Backend
 - **Python 3.9+**: Core programming language
@@ -39,7 +39,7 @@ A full-stack web application for tracking KPIs and managing media content, built
 - **Docker Compose**: Multi-container orchestration
 - **Pytest**: Unit testing framework
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 RifoDash/
@@ -57,7 +57,7 @@ RifoDash/
 └── README.md            # Project documentation
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.9 or higher
@@ -105,7 +105,7 @@ RifoDash/
    docker run -p 5000:5000 rifodash
    ```
 
-## 📋 API Endpoints
+## API Endpoints
 
 ### KPI Endpoints
 - `GET /api/kpi-metrics` - Retrieve KPI data with optional filtering
@@ -120,14 +120,14 @@ RifoDash/
 - `GET /api/health` - Health check endpoint
 - `GET /` - Main dashboard page
 
-## 🧪 Testing
+## Testing
 
 Run the test suite:
 ```bash
 python -m pytest test_app.py -v
 ```
 
-## 📈 Sample Data
+## Sample Data
 
 The application comes with sample KPI data:
 - Daily Active Users: 1,180 - 1,450 users
@@ -136,7 +136,7 @@ The application comes with sample KPI data:
 
 Sample media files are also included for demonstration.
 
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables
 - `FLASK_ENV`: Application environment (development/production)
@@ -149,7 +149,7 @@ Sample media files are also included for demonstration.
 - Automatic initialization on first run
 - Sample data included
 
-## 📁 File Upload
+## File Upload
 
 ### Supported Formats
 - MP4, AVI, MOV, MKV, WEBM
@@ -162,7 +162,7 @@ Sample media files are also included for demonstration.
 - File type validation
 - Metadata storage
 
-## 🎨 UI Features
+## UI Features
 
 ### Dashboard Components
 - **KPI Summary Cards**: Key metrics at a glance
@@ -176,7 +176,7 @@ Sample media files are also included for demonstration.
 - Modern gradient styling
 - Smooth animations
 
-## 🔒 Security Features
+## Security Features
 
 - File type validation
 - Secure file naming
@@ -184,7 +184,7 @@ Sample media files are also included for demonstration.
 - Input sanitization
 - Error handling
 
-## 🚀 Deployment Options
+## Deployment Options
 
 ### Local Development
 ```bash
@@ -202,32 +202,21 @@ docker-compose -f docker-compose.yml up -d
 - **Google Cloud**: Use App Engine
 - **Azure**: Deploy with App Service
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
-5. Submit a pull request
-
-## 📝 License
+## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🆘 Support
+## Support
 
 For support and questions:
 - Create an issue in the repository
 - Check the API documentation
 - Review the test cases for usage examples
 
-## 🔄 Version History
+## Version History
 
 - **v1.0.0**: Initial release with KPI dashboard and media management
 - Core features implemented
 - Docker support added
 - Comprehensive testing suite
 
----
-
-**Built with ❤️ using Flask, Bootstrap, and modern web technologies**
